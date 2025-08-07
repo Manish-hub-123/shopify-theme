@@ -1,0 +1,103 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Theme_from_scratch",
+    "theme_author": "Manish",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://github.com/Shopify/shopify-cli",
+    "theme_support_url": "https://github.com/Shopify/shopify-cli/issues"
+  },
+  {
+    "name": "t:settings_schema.Typography.name",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "t:settings_schema.Typography.settings.heading_font.label",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_font_size",
+        "label": "t:settings_schema.Typography.settings.heading_font_size.label",
+        "min": 16,
+        "max": 72,
+        "step": 1,
+        "default": 32,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "heading_line_height",
+        "label": "t:settings_schema.Typography.settings.heading_line_height.label",
+        "min": 1,
+        "max": 2,
+        "step": 0.1,
+        "default": 1.4
+      },
+      {
+        "type": "select",
+        "id": "heading_font_weight",
+        "label": "t:settings_schema.Typography.settings.heading_font_weight.label",
+        "options": [
+          { "value": "300", "label": "t:settings_schema.Typography.settings.heading_font_weight.options.300" },
+          { "value": "400", "label": "t:settings_schema.Typography.settings.heading_font_weight.options.400" },
+          { "value": "600", "label": "t:settings_schema.Typography.settings.heading_font_weight.options.600" },
+          { "value": "700", "label": "t:settings_schema.Typography.settings.heading_font_weight.options.700" },
+          { "value": "900", "label": "t:settings_schema.Typography.settings.heading_font_weight.options.900" }
+        ],
+        "default": "700"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "t:settings_schema.Typography.settings.heading_color.label",
+        "default": "#000000"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "t:settings_schema.Typography.settings.body_font.label",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "body_font_size",
+        "label": "t:settings_schema.Typography.settings.body_font_size.label",
+        "min": 12,
+        "max": 24,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "body_line_height",
+        "label": "t:settings_schema.Typography.settings.body_line_height.label",
+        "min": 1,
+        "max": 2,
+        "step": 0.1,
+        "default": 1.6
+      },
+      {
+        "type": "select",
+        "id": "body_font_weight",
+        "label": "t:settings_schema.Typography.settings.body_font_weight.label",
+        "options": [
+          { "value": "300", "label": "t:settings_schema.Typography.settings.body_font_weight.options.300" },
+          { "value": "400", "label": "t:settings_schema.Typography.settings.body_font_weight.options.400" },
+          { "value": "600", "label": "t:settings_schema.Typography.settings.body_font_weight.options.600" },
+          { "value": "700", "label": "t:settings_schema.Typography.settings.body_font_weight.options.700" }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "color",
+        "id": "body_text_color",
+        "label": "t:settings_schema.Typography.settings.body_text_color.label",
+        "default": "#333333"
+      }
+    ]
+  }
+  
+]

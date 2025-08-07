@@ -1,0 +1,23 @@
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "announcement_bar_3KjgUi": {
+      "type": "announcement-bar",
+      "disabled": true,
+      "name": "Announcement Bar",
+      "settings": {
+        "announcement_text": "Welcome to gym store!",
+        "text_color": "#ffffff"
+      }
+    },
+    "header": {
+      "type": "Header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement_bar_3KjgUi",
+    "header"
+  ]
+}

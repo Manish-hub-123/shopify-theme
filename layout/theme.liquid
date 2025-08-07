@@ -1,0 +1,57 @@
+<html>
+<head>
+  {{ content_for_header }}
+  {% style %}
+      {{settings.heading_font | font_face:font_display:'swap'}}
+      {{settings.body_font | font_face:font_display:'swap'}}
+      :root{
+        --font-heading--family:{{settings.heading_font.family}},{{settings.heading_font.fallback_families}};
+        --font-body--family:{{settings.body_font.family}},{{settings.body_font.fallback_families}};  
+      }
+      h1, h2, h3, h4, h5, h6 {
+  font-family: {{ settings.heading_font.family }};
+  font-size: {{ settings.heading_font_size }}px;
+  font-weight: {{ settings.heading_font_weight }};
+  line-height: {{ settings.heading_line_height }};
+  color: {{ settings.heading_color }};
+}
+body {
+  font-family: {{ settings.body_font.family }};
+  font-size: {{ settings.body_font_size }}px;
+  font-weight: {{ settings.body_font_weight }}
+  line-height: {{ settings.body_line_height }};
+  color: {{ settings.body_text_color }};
+}
+
+  {% endstyle %}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ 'theme.js' | asset_url | script_tag }}
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+
+</head>
+<body>
+ 
+  {% sections 'header-group' %}
+
+
+
+<div class="cart-wrapper">
+      <div id="cart-drawer" class="cart-drawer hidden">
+        <div class="cart-drawer-content">
+          <div class="drawer-header">
+            <h2>Your Cart</h2>
+            <button class="close-drawer" onclick="toggleCartDrawer()">×</button>
+          </div>
+          <p class="empty-text">Loading...</p>
+        </div>
+      </div>
+    </div>
+  <main class="main-container">
+    {{ content_for_layout }}    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+  </main>
+{% sections 'footer-group' %}
+</body>
+</html>

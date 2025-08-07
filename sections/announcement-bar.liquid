@@ -1,0 +1,76 @@
+<style>
+  .announcement-bar {
+    background-color: {{ section.settings.background_color }};
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: {{ section.settings.text_color }};
+  }
+
+  .announcement-bar i {
+    margin-right: 5px;
+    color: {{ section.settings.text_color }};
+  }
+</style>
+
+{% if section.settings.show_on_homepage == false or template.name == 'index' %}
+  <div class="announcement-bar">
+    {% if section.settings.marquee_enabled %}
+      <marquee behavior="scroll" direction="left" scrollamount="6">
+        {{ section.settings.announcement_text }} &nbsp;&nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;&nbsp;
+        {{ section.settings.announcement_text }} &nbsp;&nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;&nbsp;
+        {{ section.settings.announcement_text }} &nbsp;&nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;&nbsp;
+      </marquee>
+    {% else %}
+      <span>{{ section.settings.announcement_text }}</span>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "FREE SHIPPING ON ALL US ORDER OR ORDER ABOVE $200"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "marquee_enabled",
+      "label": "Enable Scrolling Marquee",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_homepage",
+      "label": "Show Only on Home Page",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar",
+        
+    }
+  ]
+}
+{% endschema %}

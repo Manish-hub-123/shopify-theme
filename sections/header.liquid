@@ -1,0 +1,320 @@
+<header class="main-header
+  {% if section.settings.sticky_header %} sticky{% endif %}
+  {% if section.settings.header_transparency %} transparent{% endif %}
+  {% if section.settings.header_layout %}
+    layout-{{ section.settings.header_layout | replace: '_', '-' }}
+  {% endif %}
+  menu-event-{{ section.settings.menu_event }}
+">
+  <div class="container">
+    <div class="logo-menu-wrapper">
+    <a href="{{ routes.root_url }}">
+      {% assign menu = linklists[section.settings.main_menu] %}
+      {% if menu and menu.links and menu.links.size > 0 %}
+        {% assign menu_behavior = section.settings.menu_behavior %}
+        {% case section.settings.header_layout %}
+          {% when 'logo-left-menu-left' %}
+            <div class="logo">
+              {% if section.settings.desktop_logo %}
+                <img src="{{ section.settings.desktop_logo | img_url: 'original' }}" alt="Desktop Logo" style="max-width: {{ section.settings.logo_size }}px; height: auto;" />
+              {% endif %}
+            </div>
+            <nav class="main-nav">
+              <ul class="nav-links">
+                {% for link in menu.links %}
+                  <li class="nav-item {% if link.links != blank %}has-submenu{% endif %}">
+                    <a href="{{ link.url }}">{{ link.title }}</a>
+                    {% if link.links != blank %}
+                      <ul class="submenu {{ menu_behavior }}">
+                        {% for sublink in link.links %}
+                          <li class="{% if sublink.links != blank %}has-submenu{% endif %}">
+                            <a href="{{ sublink.url }}">{{ sublink.title }}</a>
+                            {% if sublink.links != blank %}
+                              <ul class="submenu {{ menu_behavior }}">
+                                {% for sublinlogo-left-menu-centerk2 in sublink.links %}
+                                  <li class="{% if sublink2.links != blank %}has-submenu{% endif %}">
+                                    <a href="{{ sublink2.url }}">{{ sublink2.title }}</a>
+                                    {% if sublink2.links != blank %}
+                                      <ul class="submenu {{ menu_behavior }}">
+                                        {% for sublink3 in sublink2.links %}
+                                          <li>
+                                            <a href="{{ sublink3.url }}">{{ sublink3.title }}</a>
+                                          </li>
+                                        {% endfor %}
+                                      </ul>
+                                    {% endif %}
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            {% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </nav>
+          {% when 'logo-left-menu-center' %}
+            <div class="logo">
+              {% if section.settings.desktop_logo %}
+                <img src="{{ section.settings.desktop_logo | img_url: 'original' }}" alt="Desktop Logo" style="max-width: {{ section.settings.logo_size }}px; height: auto;" />
+              {% endif %}
+            </div>
+            {% if section.settings.header_layout == 'logo-left-menu-center' and menu and menu.links.size > 0 %}
+              <nav class="main-nav center-menu absolute-center">
+                <ul class="nav-links">
+                  {% for link in menu.links %}
+                    <li class="nav-item {% if link.links != blank %}has-submenu{% endif %}">
+                      <a href="{{ link.url }}">{{ link.title }}</a>
+                      
+                      {% if link.links != blank %}
+                        <ul class="submenu {{ menu_behavior }}">
+                          {% for sublink in link.links %}
+                            <li class="{% if sublink.links != blank %}has-submenu{% endif %}">
+                              <a href="{{ sublink.url }}">{{ sublink.title }}</a>
+            
+                              {% if sublink.links != blank %}
+                                <ul class="submenu {{ menu_behavior }}">
+                                  {% for sublink2 in sublink.links %}
+                                    <li class="{% if sublink2.links != blank %}has-submenu{% endif %}">
+                                      <a href="{{ sublink2.url }}">{{ sublink2.title }}</a>
+            
+                                      {% if sublink2.links != blank %}
+                                        <ul class="submenu {{ menu_behavior }}">
+                                          {% for sublink3 in sublink2.links %}
+                                            <li>
+                                              <a href="{{ sublink3.url }}">{{ sublink3.title }}</a>
+                                            </li>
+                                          {% endfor %}
+                                        </ul>
+                                      {% endif %}
+                                    </li>
+                                  {% endfor %}
+                                </ul>
+                              {% endif %}
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </nav>
+            {% endif %}
+
+          {% when 'logo-center-menu-left' %}
+            <nav class="main-nav">
+              <ul class="nav-links">
+                {% for link in menu.links %}
+                  <li class="nav-item {% if link.links != blank %}has-submenu{% endif %}">
+                    <a href="{{ link.url }}">{{ link.title }}</a>
+                    {% if link.links != blank %}
+                      <ul class="submenu {{ menu_behavior }}">
+                        {% for sublink in link.links %}
+                          <li class="{% if sublink.links != blank %}has-submenu{% endif %}">
+                            <a href="{{ sublink.url }}">{{ sublink.title }}</a>
+                            {% if sublink.links != blank %}
+                              <ul class="submenu {{ menu_behavior }}">
+                                {% for sublink2 in sublink.links %}
+                                  <li class="{% if sublink2.links != blank %}has-submenu{% endif %}">
+                                    <a href="{{ sublink2.url }}">{{ sublink2.title }}</a>
+                                    {% if sublink2.links != blank %}
+                                      <ul class="submenu {{ menu_behavior }}">
+                                        {% for sublink3 in sublink2.links %}
+                                          <li>
+                                            <a href="{{ sublink3.url }}">{{ sublink3.title }}</a>
+                                          </li>
+                                        {% endfor %}
+                                      </ul>
+                                    {% endif %}
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            {% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </nav>
+            <div class="logo center">
+              {% if section.settings.desktop_logo %}
+                <img src="{{ section.settings.desktop_logo | img_url: 'original' }}" alt="Desktop Logo" style="max-width: {{ section.settings.logo_size }}px; height: auto;" />
+              {% endif %}
+            </div>
+          {% when 'hamburger' %}
+            <div class="hamburger-menu">
+              <button id="hamburger-btn" aria-label="Toggle menu">☰</button>
+              <nav id="hamburger-nav" style="display:none;">
+                <ul>
+                  {% for link in menu.links %}
+                    <li class="nav-item {% if link.links != blank %}has-submenu{% endif %}">
+                      <a href="{{ link.url }}">{{ link.title }}</a>
+                      {% if link.links != blank %}
+                        <ul class="submenu {{ menu_behavior }}">
+                          {% for sublink in link.links %}
+                            <li class="{% if sublink.links != blank %}has-submenu{% endif %}">
+                              <a href="{{ sublink.url }}">{{ sublink.title }}</a>
+                              {% if sublink.links != blank %}
+                                <ul class="submenu {{ menu_behavior }}">
+                                  {% for sublink2 in sublink.links %}
+                                    <li class="{% if sublink2.links != blank %}has-submenu{% endif %}">
+                                      <a href="{{ sublink2.url }}">{{ sublink2.title }}</a>
+                                      {% if sublink2.links != blank %}
+                                        <ul class="submenu {{ menu_behavior }}">
+                                          {% for sublink3 in sublink2.links %}
+                                            <li>
+                                              <a href="{{ sublink3.url }}">{{ sublink3.title }}</a>
+                                            </li>
+                                          {% endfor %}
+                                        </ul>
+                                      {% endif %}
+                                    </li>
+                                  {% endfor %}
+                                </ul>
+                              {% endif %}
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </nav>
+            </div>
+            <div class="logo">
+              {% if section.settings.desktop_logo %}
+                <img src="{{ section.settings.desktop_logo | img_url: 'original' }}" alt="Desktop Logo" style="max-width: {{ section.settings.logo_size }}px; height: auto;" />
+              {% endif %}
+            </div>
+        {% endcase %}
+      {% else %}
+        <p style="color:red; font-weight:bold;">No menu assigned or menu is empty</p>
+      {% endif %}
+    </div>
+    <div class="header-actions">
+      <a href="#" class="cart-icon"><img src="{{ 'search.svg' | asset_url }}" alt="Cart" /></a>
+      <a href="#" class="cart-icon"><img src="{{ 'heart.svg' | asset_url }}" alt="Cart" /></a>
+      <a href="#" class="user-icon"><img src="{{ 'shopping-cart.svg' | asset_url }}" alt="shopipingcart" /></a>
+      <a href="#" class="search-icon"><img src="{{ 'profile.svg' | asset_url }}" alt="Profile" /></a>
+      
+      
+      
+    </div>
+   
+  </div>
+</header>
+
+<link href="{{ 'header.css' | asset_url }}" rel="stylesheet" type="text/css" />
+
+
+<script src="{{ 'header.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Header",
+  "tag":"section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_logo",
+      "label": "Desktop Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "alternate_logo",
+      "label": "Alternate Logo (Appears only when transparent header is selected)"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable Sticky Header",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "header_transparency",
+      "label": "Enable Transparency (Mobile Logo appears only when this is enabled)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "menu_event",
+      "label": "Menu Event Type",
+      "options": [
+        {
+          "value": "hover",
+          "label": "Hover"
+        },
+        {
+          "value": "click",
+          "label": "Click"
+        }
+      ],
+      "default": "hover"
+    },
+    {
+      "type": "select",
+      "id": "header_layout",
+      "label": "Header Layout",
+      "options": [
+        {
+          "value": "logo-left-menu-left",
+          "label": "Logo left, menu left"
+        },
+        {
+          "value": "logo-left-menu-center",
+          "label": "Logo left, menu center"
+        },
+        {
+          "value": "logo-center-menu-left",
+          "label": "Logo center, menu left"
+        },
+        {
+          "value": "hamburger",
+          "label": "Hamburger"
+        }
+      ],
+      "default": "logo-left-menu-left"
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "label": "Header Logo Size (px)",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "menu_behavior",
+      "label": "Menu Behavior for Nested Items",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "Dropdown"
+        },
+        {
+          "value": "megamenu",
+          "label": "Mega Menu"
+        }
+      ],
+      "default": "dropdown"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main Menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}
