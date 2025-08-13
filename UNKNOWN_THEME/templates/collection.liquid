@@ -1,0 +1,36 @@
+{% layout 'theme' %}
+
+<head>
+  <title>{{ collection.title }} - All Products</title>
+  {{ 'collection.css' | asset_url | stylesheet_tag }}
+
+</head>
+
+<div class="collection-header">
+  <h1 class="collection-title">{{ collection.title }}</h1>
+  <p class="collection-description">{{ collection.description }}</p>
+</div>
+
+<div class="product-grid">
+  {% if collection.products_count > 0 %}
+    {% for product in collection.products %}
+      <div class="product-card">
+        <a href="{{ product.url }}">
+          <img class="product-image" src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title }}">
+        </a>
+
+        <div class="product-details">
+          <div class="product-title">
+          {{ product.title }}
+          </div>
+          <div class="product-price">
+            {{ product.price | money }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No products found in this collection.</p>
+  {% endif %}
+</div>
+

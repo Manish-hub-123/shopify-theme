@@ -1,0 +1,155 @@
+.special-offers-section {
+    padding: 40px 20px;
+    background: #fff;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .special-offers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .special-offers-title {
+font-weight: 700;
+font-size: 22px;
+margin-bottom: 10px;
+}
+
+.align-left {
+text-align: left;
+}
+.align-center {
+text-align: center;
+}
+.align-right {
+text-align: right;
+}
+
+.view-all-wrapper {
+text-align: right;
+margin-bottom: 30px;
+}
+
+.view-all-link {
+font-size: 14px;
+text-decoration: none;
+color: #000;
+font-weight: 600;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+white-space: nowrap;
+}
+
+.view-all-link:hover {
+text-decoration: underline;
+}
+
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .offer-item {
+    border-right: 1px solid #ddd;
+    padding-right: 16px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .offer-item:nth-child(4n) {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .offer-item:hover {
+    transform: translateY(-5px);
+  }
+
+  .offer-image {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .discount-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #000;
+    color: #fff;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .offer-info {
+    flex-grow: 1;
+  }
+
+  .offer-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: #222;
+    line-height: 1.2;
+  }
+
+  .offer-price {
+    font-size: 13px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .current-price {
+    font-weight: 700;
+    color: #000;
+  }
+
+  .original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-weight: 400;
+  }
+
+  @media (max-width: 991px) {
+    .offers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .offer-item:nth-child(4n) {
+      border-right: 1px solid #ddd;
+      padding-right: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .offers-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .offer-item {
+      border-right: none;
+      padding-right: 0;
+    }
+  }

@@ -1,0 +1,165 @@
+
+
+<section class="testimonials-section">
+  <h2 class="section-title">{{ section.settings.heading }}</h2>
+  {% if section.settings.subheading != blank %}
+    <p class="section-subtitle">{{ section.settings.subheading }}</p>
+  {% endif %}
+
+  <div class="testimonial-controls">
+    <button class="slider-arrow prev" aria-label="Previous">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="11" fill="#fff" stroke="none"/>
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <button class="slider-arrow next" aria-label="Next">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="11" fill="#fff" stroke="none"/>
+        <polyline points="9 6 15 12 9 18" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="testimonial-slider">
+    {% for block in section.blocks %}
+      <div class="testimonial-card">
+        <div class="testimonial-info-card">
+          <img src="{{ block.settings.avatar | image_url: width: 150 }}" alt="{{ block.settings.name }}">
+          <div class="testimonial-name">{{ block.settings.name }}</div>
+          <div class="testimonial-location">{{ block.settings.location }}</div>
+        </div>
+
+        <div class="testimonial-content">
+          <div class="testimonial-stars">
+            {% for i in (1..block.settings.rating) %}
+              ★
+            {% endfor %}
+          </div>
+          <div class="testimonial-title">{{ block.settings.title }}</div>
+          <div class="testimonial-text">{{ block.settings.text }}</div>
+          <div class="quote-mark">
+            {% if block.settings.quote_icon != blank %}
+              <img src="{{ block.settings.quote_icon | image_url: width: 60 }}" alt="Quote icon" style="width: 60px; height: auto;" />
+            {% else %}
+              ❞
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+ {{ 'testimonial.css' | asset_url | stylesheet_tag }}
+
+{% javascript %}
+$(document).ready(function(){
+  const $slider = $('.testimonial-slider');
+
+  $slider.slick({
+    dots: true,
+    arrows: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 2,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1
+        }
+      }
+    ]
+  });
+
+  $('.slider-arrow.prev').on('click', function(){
+    $slider.slick('slickPrev');
+  });
+
+  $('.slider-arrow.next').on('click', function(){
+    $slider.slick('slickNext');
+  });
+});
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Testimonials Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "What Customer Says About Us"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "default": "Here’s what our happy customers say about us"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "James Smith"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "From New Zealand"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review Title",
+          "default": "Perfect Quality And Customer Service!"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text",
+          "default": "Lorem ipsum dolor sit amet consectetur. Facilisis et libero potenti fringilla nibh..."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating (stars)",
+          "min": 1,
+          "max": 5,
+          "default": 5
+        },
+        {
+          "type": "image_picker",
+          "id": "quote_icon",
+          "label": "Custom Quote Icon"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Testimonials Slider",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

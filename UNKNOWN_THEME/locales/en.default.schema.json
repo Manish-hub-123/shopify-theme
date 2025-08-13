@@ -1,0 +1,52 @@
+{
+  "settings_schema": {
+    "Typography": {
+      "name": "Typography",
+      "settings": {
+        "heading_font": {
+          "label": "Heading Font"
+        },
+        "heading_font_size": {
+          "label": "Heading Font Size"
+        },
+        "heading_line_height": {
+          "label": "Heading Line Height"
+        },
+        "heading_font_weight": {
+          "label": "Heading Font Weight",
+          "options": {
+            "300": "Light",
+            "400": "Normal",
+            "600": "Semi-bold",
+            "700": "Bold",
+            "900": "Black"
+          }
+        },
+        "heading_color": {
+          "label": "Heading Text Color"
+        },
+        "body_font": {
+          "label": "Body Font"
+        },
+        "body_font_size": {
+          "label": "Body Font Size"
+        },
+        "body_line_height": {
+          "label": "Body Line Height"
+        },
+        "body_font_weight": {
+          "label": "Body Font Weight",
+          "options": {
+            "300": "Light",
+            "400": "Normal",
+            "600": "Semi-bold",
+            "700": "Bold"
+          }
+        },
+        "body_text_color": {
+          "label": "Body Text Color"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+
+<section class="collection-tabs">
+  {% if section.settings.header_title != blank %}
+    <div class="collection-heading heading-align-{{ section.settings.header_align }}">
+      <h2>{{ section.settings.header_title }}</h2>
+    </div>
+  {% endif %}
+
+  <div class="tabs-header">
+    <div class="tabs tab-align-{{ section.settings.tab_align }}">
+      {% for block in section.blocks %}
+        <span class="tab-btn {% if forloop.first %}active{% endif %}" data-tab="tab-{{ forloop.index }}">
+  {{ block.settings.tab_title }}
+</span>
+
+      {% endfor %}
+    </div>
+
+    {% if section.settings.shop_all_link != blank %}
+      <div class="shop-all-link">
+        <a href="{{ section.settings.shop_all_link }}">{{ section.settings.shop_all_text }}</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="tab-content-wrapper">
+    {% for block in section.blocks %}
+      <div class="tab-content {% if forloop.first %}active{% endif %}" id="tab-{{ forloop.index }}">
+        <div class="product-grid">
+          {% assign collection = collections[block.settings.collection] %}
+          {% for product in collection.products limit: 8 %}
+            <div class="product-card">
+              <div class="product-image">
+                <a href="{{ product.url }}">
+                  <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title }}">
+                  {% if product.compare_at_price > product.price %}
+                    <span class="badge">20% OFF</span>
+                  {% endif %}
+                </a>
+                <div class="hover-buttons">
+                  <button class="round-icon-btn"><img src="{{ 'eye 1.svg' | asset_url }}" alt="Search" width="18" height="18" /> </button>
+                  <button class="round-icon-btn"><img src="{{ 'heart 1.svg' | asset_url }}" alt="Search" width="18" height="18" /> </button>
+                </div>
+                
+              </div>
+              <div class="product-info">
+                <h3>{{ product.title }}</h3>
+                <p>
+                  From {{ product.price | money }}
+                  {% if product.compare_at_price > product.price %}
+                    <span class="compare-at">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </p>
+                <div class="star-rating">★★★★★</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{{ 'feature-collection.css' | asset_url | stylesheet_tag }}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(`tab-${idx + 1}`).classList.add('active');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "header_title",
+      "label": "Header Title",
+      "default": "COLLECTIONS"
+    },
+    {
+      "type": "select",
+      "id": "header_align",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "tab_align",
+      "label": "Tab Alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "shop_all_link",
+      "label": "Shop All Link"
+    },
+    {
+      "type": "text",
+      "id": "shop_all_text",
+      "label": "Shop All Text",
+      "default": "Shop All →"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Shop Men"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Choose Collection"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Collections",
+      "blocks": [
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_title": "Shop Men"
+          }
+        },
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_title": "Shop Women" 
+          }
+        },
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_title": "Shop Kid"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

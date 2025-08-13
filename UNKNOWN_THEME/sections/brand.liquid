@@ -1,0 +1,130 @@
+<section class="logo-carousel">
+  {% if section.settings.section_title != blank %}
+    <h2 class="logo-carousel-title align-{{ section.settings.title_alignment }}">
+      {{ section.settings.section_title }}
+    </h2>
+  {% endif %}
+
+  {% if section.settings.use_slick %}
+    <div class="logo-slider">
+      {% for block in section.blocks %}
+        <div class="logo-slide">
+          {% if block.settings.logo_link != blank %}
+            <a href="{{ block.settings.logo_link }}">
+              <img src="{{ block.settings.logo_image | img_url: '300x' }}" alt="Logo">
+            </a>
+          {% else %}
+            <img src="{{ block.settings.logo_image | img_url: '300x' }}" alt="Logo">
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="logo-grid">
+      {% for block in section.blocks %}
+        <div class="logo-slide">
+          {% if block.settings.logo_link != blank %}
+            <a href="{{ block.settings.logo_link }}">
+              <img src="{{ block.settings.logo_image | img_url: '300x' }}" alt="Logo">
+            </a>
+          {% else %}
+            <img src="{{ block.settings.logo_image | img_url: '300x' }}" alt="Logo">
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    {% if section.settings.use_slick %}
+      if (typeof jQuery !== "undefined" && typeof jQuery.fn.slick !== "undefined") {
+        $('.logo-slider').slick({
+          slidesToShow: 6,
+          slidesToScroll: 1,
+          autoplay: {{ section.settings.autoplay }},
+          autoplaySpeed: 1000,
+          arrows: false,
+          dots: false,
+          infinite: true,
+          responsive: [
+            { breakpoint: 1024, settings: { slidesToShow: 4 }},
+            { breakpoint: 768, settings: { slidesToShow: 3 }},
+            { breakpoint: 480, settings: { slidesToShow: 2 }}
+          ]
+        });
+      } else {
+        console.error("jQuery or Slick not loaded.");
+      }
+    {% endif %}
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Logo Carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Our Partners"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "Title Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "use_slick",
+      "label": "Enable Slick Slider",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo Image"
+        },
+        {
+          "type": "url",
+          "id": "logo_link",
+          "label": "Logo Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Logo Carousel",
+      "blocks": [
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

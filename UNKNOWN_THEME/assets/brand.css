@@ -1,0 +1,54 @@
+.logo-carousel {
+    padding: 40px 0;
+    background-color: #fff;
+  }
+
+  .logo-carousel-title {
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+
+  .align-left {
+    text-align: left;
+  }
+
+  .align-center {
+    text-align: center;
+  }
+
+  .align-right {
+    text-align: right;
+  }
+
+  .logo-slider,
+  .logo-grid {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-grid {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .logo-slide {
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .logo-slide img {
+    max-width: 130px;
+    height: auto;
+    display: inline-block;
+    filter: grayscale(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .logo-slide img:hover {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+  }
+
+  .slick-slide {
+    outline: none;
+  }

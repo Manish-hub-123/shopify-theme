@@ -1,0 +1,102 @@
+<section class="special-offers-section">
+  <div class="container">
+    {% if section.settings.title != blank %}
+      <h2 class="special-offers-title align-{{ section.settings.title_alignment }}">
+        {{ section.settings.title }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.view_all_text != blank and section.settings.view_all_link != blank %}
+      <div class="view-all-wrapper">
+        <a href="{{ section.settings.view_all_link }}" class="view-all-link">
+          {{ section.settings.view_all_text }}
+          <img src="{{ 'up-right-arrow 1.png' | asset_url }}" alt="Arrow" width="5" height="5" />
+        </a>
+      </div>
+    {% endif %}
+
+    <div class="offers-grid">
+      {% assign special_collection = collections[section.settings.collection_handle] %}
+      {% if special_collection and special_collection.products.size > 0 %}
+        {% for product in special_collection.products limit: section.settings.product_limit %}
+          <div class="offer-item">
+            <div class="offer-image" style="background-image: url({{ product.featured_image | img_url: '600x600' }});">
+              {% if product.compare_at_price_max > product.price %}
+                {% assign discount = product.compare_at_price_max | minus: product.price %}
+                {% assign discount_percent = discount | times: 100 | divided_by: product.compare_at_price_max %}
+                <div class="discount-badge">{{ discount_percent | round }}% OFF</div>
+              {% endif %}
+            </div>
+            <div class="offer-info">
+              <h3 class="offer-title">{{ product.title }}</h3>
+              <div class="offer-price">
+                <span class="current-price">{{ product.price | money }}</span>
+                {% if product.compare_at_price_max > product.price %}
+                  <span class="original-price">{{ product.compare_at_price_max | money }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No special offers found.</p>
+      {% endif %}
+    </div>
+  </div>
+
+
+ {{ 'offer.css' | asset_url | stylesheet_tag }}
+
+</section>
+
+{% schema %}
+{
+  "name": "Special Offers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "SPECIAL OFFERS THIS WEEK"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "Title Alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Text",
+      "default": "VIEW ALL"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "collection",
+      "id": "collection_handle",
+      "label": "Collection for Special Offers"
+    },
+    {
+      "type": "number",
+      "id": "product_limit",
+      "label": "Number of Products to Show",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Special Offers"
+    }
+  ]
+}
+{% endschema %}

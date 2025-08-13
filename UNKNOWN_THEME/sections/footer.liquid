@@ -1,0 +1,255 @@
+<footer class="footer">
+  <div class="footer-columns">
+    {% for block in section.blocks %}
+      <div class="footer-block">
+        {% case block.type %}
+          {% when 'quick_links' %}
+            <h3>{{ block.settings.menu_title }}</h3>
+            <ul>
+              {% assign links = linklists[block.settings.menu_links] %}
+              {% if links.links.size > 0 %}
+                {% for link in links.links %}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+              {% else %}
+                <li><a href="/">Home</a></li>
+                <li><a href="/collections/all">Shop All</a></li>
+                <li><a href="/pages/contact">Contact</a></li>
+              {% endif %}
+            </ul>
+
+          {% when 'newsletter' %}
+            <h3>{{ block.settings.newsletter_title }}</h3>
+            <form action="/contact#newsletter" method="post" accept-charset="UTF-8" class="footer-newsletter" novalidate>
+              <input type="email" name="contact[email]" placeholder="{{ block.settings.newsletter_placeholder }}" required>
+              <button type="submit">{{ block.settings.newsletter_button_text }}</button>
+            </form>
+
+          {% when 'text' %}
+            <p class="footer-block-text">{{ block.settings.text }}</p>
+
+          {% when 'image' %}
+            {% if block.settings.image %}
+              <img src="{{ block.settings.image | image_url: width: 200 }}" alt="Footer Image" class="footer-block-image">
+            {% endif %}
+
+          {% when 'richtext' %}
+            <div class="footer-block-richtext">{{ block.settings.richtext_content }}</div>
+        {% endcase %}
+      </div>
+    {% endfor %}
+  </div>
+</footer>
+<style>
+.footer {
+  display: flex;
+  flex-direction: column;
+  background-color: #222;
+  color: #eee;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.footer-block {
+  flex: 1;
+  min-width: 260px;
+}
+
+.footer-block h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.footer-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-block ul li {
+  margin-bottom: 10px;
+}
+
+.footer-block ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-block ul li a:hover {
+  color: #fff;
+}
+
+.footer-newsletter form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-newsletter input[type="email"] {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.footer-newsletter button {
+  padding: 10px 20px;
+  background-color: #ff6f61;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.footer-newsletter button:hover {
+  background-color: #e65c50;
+}
+
+.footer-blocks {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.footer-block-text {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.footer-block-image {
+  max-width: 200px;
+  margin: 15px auto;
+  display: block;
+}
+
+.footer-block-richtext {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.footer-block-richtext p {
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+  .footer-columns {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+</style>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "quick_links",
+      "name": "Quick Links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_links",
+          "label": "Menu Links",
+          "default": "main-menu"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter Signup",
+      "settings": [
+        {
+          "type": "text",
+          "id": "newsletter_title",
+          "label": "Newsletter Title",
+          "default": "Sign Up for Our Newsletter"
+        },
+        {
+          "type": "text",
+          "id": "newsletter_placeholder",
+          "label": "Email Placeholder",
+          "default": "Enter your email"
+        },
+        {
+          "type": "text",
+          "id": "newsletter_button_text",
+          "label": "Button Text",
+          "default": "Subscribe"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text Content",
+          "default": "This is a footer text block."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Footer Image"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "name": "Rich Text Block",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "richtext_content",
+          "label": "Rich Text Content",
+          "default": "<p>This is some rich footer content.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Footer with Blocks",
+      "category": "Footer",
+      "blocks": [
+        {
+          "type": "quick_links"
+        },
+        {
+          "type": "newsletter"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

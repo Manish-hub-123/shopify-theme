@@ -1,0 +1,70 @@
+
+
+<section class="card-section {% if section.settings.slider_enabled %}card-slider{% endif %}" style="background-color: {{ section.settings.background_color }};">
+  {% if section.blocks.size > 0 %}
+    <div class="card-track">
+      {% for block in section.blocks %}
+        {% assign product = all_products[block.settings.product] %}
+        {% if product %}
+          <div class="card">
+            <div class="image-wrapper">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | img_url: '800x800' }}" alt="{{ product.title }}" />
+              {% endif %}
+            </div>
+            <div class="card-content">
+              <h3>{{ product.title }}</h3>
+              <p>{{ product.description | strip_html | truncate: 100 }}</p>
+              <p>{{ product.price | money }}</p>
+              <a href="{{ product.url }}">View Product</a>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="text-align:center;">Add product blocks in the section settings.</p>
+  {% endif %}
+</section>
+
+
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Product Cards (Blocks)",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_enabled",
+      "label": "Enable Slider (Horizontal Scroll)",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Product Cards with Slider"
+    }
+  ]
+}
+{% endschema %}

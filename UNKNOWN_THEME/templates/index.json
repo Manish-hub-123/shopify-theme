@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar"
+    },
+    "hero": {
+      "type": "hero"
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "hero"
+   
+
+  ]
+}

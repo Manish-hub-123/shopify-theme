@@ -1,0 +1,137 @@
+
+
+{% if section.settings.show_on_homepage == false or template.name == 'index' %}
+  <div class="announcement-bar {{ section.settings.color_scheme }}" data-interval="{{ section.settings.change_interval | times: 1000 }}" data-auto-rotate="{{ section.settings.auto_rotate }}">
+    {% if section.settings.marquee_enabled %}
+      <marquee behavior="scroll" direction="left" scrollamount="6">
+        {% for block in section.blocks %}
+          <span class="announcement-item">
+            {{ block.settings.text }}
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}" class="announcement-link" target="_blank" rel="noopener noreferrer">Learn more</a>
+            {% endif %}
+          </span>
+          &nbsp;&nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;&nbsp;
+        {% endfor %}
+      </marquee>
+    {% else %}
+      {% for block in section.blocks %}
+        <span class="announcement-item {% if forloop.first %}active{% endif %}">
+          {{ block.settings.text }}
+          {% if block.settings.link != blank %}
+            <a href="{{ block.settings.link }}" class="announcement-link" target="_blank" rel="noopener noreferrer">Learn more</a>
+          {% endif %}
+        </span>
+      {% endfor %}
+    {% endif %}
+  </div>
+<head>
+{{ 'announcementbar.css' | asset_url | stylesheet_tag }}
+</head>
+  {% if section.settings.show_separator_line %}
+    <div class="separator-line"></div>
+  {% endif %}
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!{{ section.settings.marquee_enabled | json }}) {
+        const bar = document.querySelector(".announcement-bar");
+        const items = bar.querySelectorAll(".announcement-item");
+        const interval = parseInt(bar.dataset.interval || 5000);
+        const autoRotate = bar.dataset.autoRotate === 'true';
+        let index = 0;
+
+        if (autoRotate && items.length > 1) {
+          setInterval(() => {
+            items[index].classList.remove("active");
+            index = (index + 1) % items.length;
+            items[index].classList.add("active");
+          }, interval);
+        }
+      }
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "marquee_enabled",
+      "label": "Enable Scrolling Marquee",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_homepage",
+      "label": "Show Only on Home Page",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Auto-rotate announcements",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "change_interval",
+      "label": "Change every",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_separator_line",
+      "label": "Show separator line",
+      "default": false
+    },
+    
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme1", "label": "Dark (Black & White)" },
+        { "value": "scheme2", "label": "Light (Grey & Black)" },
+        { "value": "scheme3", "label": "Blue & White" }
+      ],
+      "default": "scheme1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Announcement Title",
+          "default": "<p>Exclusive Beauty Deals – Limited Time Only!</p>"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Announcement Bar",
+      "blocks": [
+        { "type": "announcement" },
+        { "type": "announcement" }
+      ]
+    }
+  ]
+}
+{% endschema %}
